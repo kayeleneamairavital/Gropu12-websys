@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizTrack - Business Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">BizTrack</div>
+
+        <button class="nav active" data-page="dashboard">Dashboard</button>
+        <button class="nav" data-page="profile">Profile</button>
+        <button class="nav" data-page="visuals">Visual / Graphs</button>
+        <button class="nav" data-page="fees">Fees</button>
+        <button class="nav" data-page="supplies">Supply</button>
+        <button class="nav" data-page="expenses">Expenses</button>
+        <button class="nav" data-page="notifications">Notifications</button>
+    </aside>
+
+    <main>
+        <header class="top">
+            <div>
+                <h1 id="pageTitle">BizTrack Dashboard</h1>
+                <div class="sub">
+                    Track revenue, expenses, fees, and supplies in one place.
+                </div>
+            </div>
+            <span class="pill" id="today"></span>
+        </header>
+
+        <section class="page active" id="dashboard">
+            <div class="cards">
+                <div class="stat">
+                    <small>Total Revenue</small>
+                    <strong id="totalRevenue">₱0.00</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Total Expenses</small>
+                    <strong id="totalExpenses">₱0.00</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Net Income</small>
+                    <strong id="netIncome">₱0.00</strong>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <h2>Revenue Trend</h2>
+                    <div class="chartbox">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Expense Categories</h2>
+                    <div class="chartbox">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Heads-up</h2>
+                <div id="dashboardAlerts"></div>
+            </div>
+        </section>
+
+        <section class="page" id="profile">
+            <div class="panel">
+                <h2>Business Profile</h2>
+
+                <form id="profileForm">
+                    <div>
+                        <label>Business Name</label>
+                        <input id="businessName" placeholder="Enter business name">
+                    </div>
+
+                    <div>
+                        <label>Business Owner</label>
+                        <input id="ownerName" placeholder="Enter owner name">
+                    </div>
+
+                    <div class="full">
+                        <label>Business Tagline / Motto</label>
+                        <input id="tagline" placeholder="Your business motto">
+                    </div>
+
+                    <button class="full">Save Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="page" id="visuals">
+
+            <div class="panel">
+                <h2>Revenue by Year</h2>
+                <div class="chartbox">
+                    <canvas id="yearChart"></canvas>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <h2>Monthly Sales Total by Category</h2>
+                    <div class="chartbox">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Yearly Expenses by Season</h2>
+                    <div class="chartbox">
+                        <canvas id="seasonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Revenue Entries</h2>
+
+                <p class="hint">
+                    Add revenue records. The graphs update automatically.
+                </p>
+
+                <form id="revenueForm">
+                    <div>
+                        <label>Date</label>
+                        <input type="date" id="revDate" required>
+                    </div>
+
+                    <div>
+                        <label>Sales Category</label>
+                        <select id="revCategory">
+                            <option>Sales</option>
+                            <option>Finance</option>
+                            <option>Marketing</option>
+                            <option>HR</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Revenue Amount (₱)</label>
+                        <input type="number" id="revAmount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Description</label>
+                        <input id="revDesc" placeholder="Optional details">
+                    </div>
+
+                    <button class="full">Add Revenue</button>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenueRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="fees">
+            <div class="panel">
+                <h2>Add Upcoming Fee</h2>
+
+                <form id="feeForm">
+                    <div>
+                        <label>Fee Name</label>
+                        <select id="feeName">
+                            <option>Rent</option>
+                            <option>Bills</option>
+                            <option>Workers</option>
+                            <option>Tax</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Amount (₱)</label>
+                        <input id="feeAmount" type="number" min="0" step="0.01" required>
+                    </div>
+
+                    <div>
+                        <label>Due Date</label>
+                        <input id="feeDate" type="date" required>
+                    </div>
+
+                    <div>
+                        <label>Status</label>
+                        <select id="feeStatus">
+                            <option>Unpaid</option>
+                            <option>Paid</option>
+                        </select>
+                    </div>
+
+                    <button class="full">Save Fee</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Fee Records</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fee</th>
+                                <th>Due Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="supplies">
+            <div class="panel">
+                <h2>Manage Supplies</h2>
+
+                <form id="supplyForm">
+                    <div>
+                        <label>Supply Item</label>
+                        <select id="supplyName">
+                            <option>Bond Paper</option>
+                            <option>Ink</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Current Stock</label>
+                        <input id="supplyQty" type="number" min="0" required>
+                    </div>
+
+                    <div>
+                        <label>Low-stock Alert Level</label>
+                        <input id="supplyMin" type="number" min="0" value="5" required>
+                    </div>
+
+                    <div>
+                        <label>Unit</label>
+                        <input id="supplyUnit" placeholder="reams, bottles, pieces">
+                    </div>
+
+                    <button class="full">Save Supply</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Supply Inventory</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Stock</th>
+                                <th>Alert Level</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="supplyRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="expenses">
+            <div class="panel">
+                <h2>Add Expense</h2>
+
+                <form id="expenseForm">
+                    <div>
+                        <label>Date</label>
+                        <input type="date" id="expDate" required>
+                    </div>
+
+                    <div>
+                        <label>Category</label>
+                        <select id="expCategory">
+                            <option>Rent</option>
+                            <option>Bills</option>
+                            <option>Workers</option>
+                            <option>Supplies</option>
+                            <option>Marketing</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Season</label>
+                        <select id="expSeason">
+                            <option>Winter</option>
+                            <option>Spring</option>
+                            <option>Summer</option>
+                            <option>Fall</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Amount (₱)</label>
+                        <input type="number" id="expAmount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="full">
+                        <label>Description</label>
+                        <input id="expDesc" placeholder="What was the expense for?">
+                    </div>
+
+                    <button class="full">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Expense Records</h2>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Season</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="notifications">
+            <div class="panel">
+                <h2>Notifications and Reminders</h2>
+                <p class="hint">
+                    Alerts are generated from due dates and low supply levels.
+                </p>
+                <div id="allAlerts"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
